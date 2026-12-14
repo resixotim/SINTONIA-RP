@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESILIÊNCIA STORES</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#">RESILIÊNCIA <span>STORES</span></a>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <button id="adminOpen" class="admin-link">Painel ADM</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow">LOJA DIGITAL</span>
+        <h1>SUA PRÓXIMA<br><span>CONQUISTA</span></h1>
+        <p>Confira nossos produtos e faça seu pedido com facilidade.</p>
+        <a href="#produtos" class="main-button">VER PRODUTOS</a>
+      </div>
+      <div class="hero-mark">RS<span>®</span></div>
+    </section>
+
+    <section class="products-section" id="produtos">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CATÁLOGO</span>
+          <h2>NOSSOS PRODUTOS</h2>
+        </div>
+        <span class="live-label">LOJA ONLINE</span>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section class="how-section">
+      <span class="eyebrow">COMO FUNCIONA</span>
+      <h2>COMO VOCÊ VAI RECEBER?</h2>
+      <div class="steps">
+        <article><b>01</b><h3>Escolha</h3><p>Selecione o produto desejado.</p></article>
+        <article><b>02</b><h3>Faça o pedido</h3><p>Informe seu nick e seu Discord.</p></article>
+        <article><b>03</b><h3>Confirmação</h3><p>Envie o pagamento e aguarde a conferência.</p></article>
+        <article><b>04</b><h3>Receba</h3><p>Após a aprovação, receba seu código e abra um ticket no Discord.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>RESILIÊNCIA <span>STORES</span></strong>
+    <p>Loja digital • Atendimento por ticket</p>
+  </footer>
+
+  <!-- Compra -->
+  <div class="modal hidden" id="buyModal">
+    <div class="modal-box">
+      <button class="close" data-close="buyModal">×</button>
+      <span class="eyebrow">FINALIZAR PEDIDO</span>
+      <h2 id="buyTitle">Produto</h2>
+      <p id="buyPrice" class="price"></p>
+      <form id="buyForm">
+        <label>Seu nick no jogo
+          <input id="gameNick" required maxlength="40" placeholder="Digite seu nick">
+        </label>
+        <label>Seu usuário do Discord
+          <input id="discordNick" required maxlength="60" placeholder="Ex: usuario">
+        </label>
+        <button class="main-button full" type="submit">GERAR PEDIDO</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PIX e confirmação -->
+  <div class="modal hidden" id="paymentModal">
+    <div class="modal-box">
+      <button class="close" data-close="paymentModal">×</button>
+      <span class="eyebrow">PAGAMENTO</span>
+      <h2>PIX DO PEDIDO</h2>
+      <p>Copie a chave PIX abaixo e faça o pagamento. Seu pedido ficará aguardando conferência manual.</p>
+      <div class="pix-key" id="pixKey"></div>
+      <button class="secondary-button full" id="copyPix">COPIAR CHAVE PIX</button>
+      <p id="paymentInfo" class="small-info"></p>
+      <button class="main-button full" id="paidButton">JÁ FIZ O PAGAMENTO</button>
+      <button class="cancel-button full" id="cancelOrder">CANCELAR PEDIDO</button>
+    </div>
+  </div>
+
+  <!-- Código de entrega -->
+  <div class="modal hidden" id="receiptModal">
+    <div class="modal-box">
+      <button class="close" data-close="receiptModal">×</button>
+      <span class="eyebrow">PEDIDO APROVADO</span>
+      <h2>SEU CÓDIGO</h2>
+      <p>Abra um ticket no Discord da loja e informe este código para receber seu produto.</p>
+      <div class="delivery-code" id="deliveryCode"></div>
+      <button class="secondary-button full" id="copyCode">COPIAR CÓDIGO</button>
+      <p class="small-info">Guarde este código. Ele é necessário para identificar seu pedido.</p>
+    </div>
+  </div>
+
+  <!-- Acompanhar pedido -->
+  <div class="modal hidden" id="trackModal">
+    <div class="modal-box">
+      <button class="close" data-close="trackModal">×</button>
+      <span class="eyebrow">ACOMPANHAMENTO</span>
+      <h2>CONSULTAR PEDIDO</h2>
+      <label>Digite o número do pedido
+        <input id="trackInput" placeholder="Ex: RS-123456">
+      </label>
+      <button class="main-button full" id="trackButton">CONSULTAR</button>
+      <div id="trackResult"></div>
+    </div>
+  </div>
+
+  <!-- Login ADM -->
+  <div class="modal hidden" id="adminLogin">
+    <div class="modal-box">
+      <button class="close" data-close="adminLogin">×</button>
+      <span class="eyebrow">ÁREA RESTRITA</span>
+      <h2>PAINEL ADMINISTRATIVO</h2>
+      <form id="adminLoginForm">
+        <label>Nome de administrador
+          <input id="adminUser" required autocomplete="username" placeholder="Nome">
+        </label>
+        <label>Senha
+          <input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Senha">
+        </label>
+        <button class="main-button full" type="submit">ENTRAR</button>
+      </form>
+      <p id="loginError" class="error"></p>
+    </div>
+  </div>
+
+  <!-- Painel ADM -->
+  <div class="modal hidden" id="adminPanel">
+    <div class="admin-box">
+      <button class="close" data-close="adminPanel">×</button>
+      <div class="admin-header">
+        <div><span class="eyebrow">ÁREA PRIVADA</span><h2>PAINEL ADM</h2></div>
+        <button id="adminLogout" class="secondary-button">SAIR</button>
+      </div>
+
+      <div class="admin-stats" id="adminStats"></div>
+
+      <section class="admin-section">
+        <h3>GERENCIAR PRODUTOS</h3>
+        <div id="adminProducts"></div>
+      </section>
+
+      <section class="admin-section">
+        <h3>PEDIDOS RECEBIDOS</h3>
+        <div id="adminOrders"></div>
+      </section>
+
+      <section class="admin-section">
+        <h3>CONFIGURAÇÕES DA LOJA</h3>
+        <label>Link do Discord para abrir ticket
+          <input id="discordUrl" placeholder="https://discord.gg/seuconvite">
+        </label>
+        <button id="saveSettings" class="secondary-button">SALVAR LINK</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
